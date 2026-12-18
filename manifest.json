@@ -1,0 +1,937 @@
+[
+{
+"file": "photos/p01.jpg",
+"name": "IMG_0613.HEIC",
+"w": 1600,
+"h": 1200,
+"year": 2026,
+"month": 7,
+"dsrc": "hand",
+"crop": {
+"x": 0.083,
+"y": 0.34,
+"w": 0.341,
+"h": 0.306
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p02.jpg",
+"name": "IMG_2755.HEIC",
+"w": 1200,
+"h": 1600,
+"year": 2026,
+"month": 8,
+"dsrc": "hand",
+"crop": {
+"x": 0.327,
+"y": 0.554,
+"w": 0.603,
+"h": 0.388
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p03.jpg",
+"name": "IMG_2974.HEIC",
+"w": 1200,
+"h": 1600,
+"year": 2026,
+"month": 8,
+"dsrc": "hand",
+"crop": {
+"x": 0.592,
+"y": 0.356,
+"w": 0.404,
+"h": 0.385
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p04.jpg",
+"name": "IMG_3143 2.HEIC",
+"w": 1200,
+"h": 1600,
+"year": 2024,
+"month": 8,
+"dsrc": "hand",
+"crop": {
+"x": 0.289,
+"y": 0.253,
+"w": 0.516,
+"h": 0.399
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p05.jpg",
+"name": "IMG_3327 2.heic",
+"w": 1600,
+"h": 1200,
+"year": 2024,
+"month": 8,
+"dsrc": "hand",
+"crop": {
+"x": 0.006,
+"y": 0.02,
+"w": 0.676,
+"h": 0.464
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p06.jpg",
+"name": "IMG_3500.HEIC",
+"w": 1600,
+"h": 1200,
+"year": 2026,
+"month": 9,
+"dsrc": "hand",
+"crop": {
+"x": 0.238,
+"y": 0.486,
+"w": 0.647,
+"h": 0.506
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p07.jpg",
+"name": "IMG_4135 2.HEIC",
+"w": 1600,
+"h": 1200,
+"year": 2024,
+"month": 9,
+"dsrc": "hand",
+"crop": {
+"x": 0.023,
+"y": 0.169,
+"w": 0.549,
+"h": 0.82
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p08.jpg",
+"name": "IMG_4430.HEIC",
+"w": 1200,
+"h": 1600,
+"year": 2026,
+"month": 10,
+"dsrc": "hand",
+"crop": {
+"x": 0.342,
+"y": 0.264,
+"w": 0.411,
+"h": 0.596
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p09.jpg",
+"name": "IMG_4797.HEIC",
+"w": 1200,
+"h": 1600,
+"year": 2025,
+"month": 9,
+"dsrc": "hand",
+"crop": {
+"x": 0.17,
+"y": 0.289,
+"w": 0.527,
+"h": 0.231
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p10.jpg",
+"name": "IMG_4954 2.HEIC",
+"w": 1600,
+"h": 1200,
+"year": 2024,
+"month": 10,
+"dsrc": "hand",
+"crop": {
+"x": 0.33,
+"y": 0.265,
+"w": 0.445,
+"h": 0.411
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p12.jpg",
+"name": "IMG_5248.HEIC",
+"w": 1600,
+"h": 1200,
+"year": 2026,
+"month": 10,
+"dsrc": "hand",
+"crop": {
+"x": 0.306,
+"y": 0.274,
+"w": 0.505,
+"h": 0.583
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p13.jpg",
+"name": "IMG_6284.HEIC",
+"w": 1200,
+"h": 1600,
+"year": 2026,
+"month": 11,
+"dsrc": "hand",
+"crop": {
+"x": 0.319,
+"y": 0.175,
+"w": 0.681,
+"h": 0.653
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p14.jpg",
+"name": "IMG_6469.HEIC",
+"w": 1600,
+"h": 1200,
+"year": 2025,
+"month": 4,
+"dsrc": "hand",
+"crop": {
+"x": 0.184,
+"y": 0.271,
+"w": 0.281,
+"h": 0.327
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p16.jpg",
+"name": "IMG_7673.HEIC",
+"w": 1600,
+"h": 1200,
+"year": 2026,
+"month": 4,
+"dsrc": "hand",
+"crop": {
+"x": 0.27,
+"y": 0.308,
+"w": 0.664,
+"h": 0.591
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p17.jpg",
+"name": "IMG_7721.HEIC",
+"w": 1200,
+"h": 1600,
+"year": 2026,
+"month": 4,
+"dsrc": "hand",
+"crop": {
+"x": 0.39,
+"y": 0.394,
+"w": 0.513,
+"h": 0.338
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p18.jpg",
+"name": "IMG_7805.HEIC",
+"w": 1200,
+"h": 1600,
+"year": 2026,
+"month": 4,
+"dsrc": "hand",
+"crop": {
+"x": 0.094,
+"y": 0.061,
+"w": 0.867,
+"h": 0.71
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p19.jpg",
+"name": "IMG_8134.HEIC",
+"w": 1200,
+"h": 1600,
+"year": 2026,
+"month": 4,
+"dsrc": "hand",
+"crop": {
+"x": 0.008,
+"y": 0.243,
+"w": 0.814,
+"h": 0.392
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p20.jpg",
+"name": "IMG_8521 2.JPG",
+"w": 1200,
+"h": 1600,
+"year": 2024,
+"month": 8,
+"dsrc": "hand",
+"crop": {
+"x": 0.123,
+"y": 0.119,
+"w": 0.724,
+"h": 0.531
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p21.jpg",
+"name": "IMG_8529.HEIC",
+"w": 1200,
+"h": 1600,
+"year": 2026,
+"month": 4,
+"dsrc": "hand",
+"crop": {
+"x": 0.343,
+"y": 0.165,
+"w": 0.33,
+"h": 0.329
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p22.jpg",
+"name": "IMG_9240.HEIC",
+"w": 1600,
+"h": 1200,
+"year": 2026,
+"month": 5,
+"dsrc": "hand",
+"crop": {
+"x": 0.175,
+"y": 0.389,
+"w": 0.825,
+"h": 0.606
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p23.jpg",
+"name": "IMG_9392 2.HEIC",
+"w": 1200,
+"h": 1600,
+"year": 2025,
+"month": 4,
+"dsrc": "hand",
+"crop": {
+"x": 0.383,
+"y": 0.17,
+"w": 0.353,
+"h": 0.252
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p24.jpg",
+"name": "IMG_9402.jpg",
+"w": 1004,
+"h": 1600,
+"year": 2026,
+"month": 5,
+"dsrc": "hand",
+"crop": {
+"x": 0.025,
+"y": 0.11,
+"w": 0.721,
+"h": 0.409
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p25.jpg",
+"name": "IMG_9636.HEIC",
+"w": 1200,
+"h": 1600,
+"year": 2026,
+"month": 5,
+"dsrc": "hand",
+"crop": {
+"x": 0.07,
+"y": 0.099,
+"w": 0.815,
+"h": 0.554
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p26.jpg",
+"name": "f37f3625-28d7-4787-ae75-2c5d66783a76 2.JPG",
+"w": 652,
+"h": 1156,
+"year": 2024,
+"month": 10,
+"dsrc": "hand",
+"crop": {
+"x": 0.088,
+"y": 0.124,
+"w": 0.539,
+"h": 0.567
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/p27.jpg",
+"name": "f523bb43-2f25-4581-a552-871f3cb089e8.JPG",
+"w": 1600,
+"h": 739,
+"year": 2025,
+"month": 8,
+"dsrc": "hand",
+"crop": {
+"x": 0.421,
+"y": 0.136,
+"w": 0.369,
+"h": 0.454
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r28.jpg",
+"name": "20230307_202010.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2023,
+"month": 3,
+"dsrc": "hand",
+"crop": {
+"x": 0.284,
+"y": 0.334,
+"w": 0.537,
+"h": 0.401
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r29.jpg",
+"name": "20230329_190231.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2023,
+"month": 3,
+"dsrc": "hand",
+"crop": {
+"x": 0.441,
+"y": 0.307,
+"w": 0.301,
+"h": 0.172
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r30.jpg",
+"name": "20230610_191204.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2023,
+"month": 6,
+"dsrc": "hand",
+"crop": {
+"x": 0.509,
+"y": 0.188,
+"w": 0.32,
+"h": 0.308
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r31.jpg",
+"name": "20231016_213224.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2023,
+"month": 10,
+"dsrc": "hand",
+"crop": {
+"x": 0.263,
+"y": 0.262,
+"w": 0.652,
+"h": 0.305
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r32.jpg",
+"name": "20240119_134720(0).jpg",
+"w": 1600,
+"h": 1200,
+"year": 2024,
+"month": 1,
+"dsrc": "hand",
+"crop": {
+"x": 0.265,
+"y": 0.257,
+"w": 0.66,
+"h": 0.423
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r33.jpg",
+"name": "20240320_161913.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2024,
+"month": 3,
+"dsrc": "hand",
+"crop": {
+"x": 0.315,
+"y": 0.366,
+"w": 0.485,
+"h": 0.416
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r34.jpg",
+"name": "20240320_162550.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2024,
+"month": 3,
+"dsrc": "hand",
+"crop": {
+"x": 0.176,
+"y": 0.302,
+"w": 0.493,
+"h": 0.248
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r35.jpg",
+"name": "20241010_201055.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2024,
+"month": 10,
+"dsrc": "hand",
+"crop": {
+"x": 0.304,
+"y": 0.298,
+"w": 0.599,
+"h": 0.226
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r36.jpg",
+"name": "20250322_135211.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2025,
+"month": 3,
+"dsrc": "hand",
+"crop": {
+"x": 0.39,
+"y": 0.279,
+"w": 0.287,
+"h": 0.316
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r37.jpg",
+"name": "IMG-20240715-WA0000.jpg",
+"w": 960,
+"h": 1280,
+"year": 2022,
+"month": 3,
+"dsrc": "hand",
+"crop": {
+"x": 0.428,
+"y": 0.276,
+"w": 0.151,
+"h": 0.163
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r38.jpg",
+"name": "IMG-20250209-WA0001.jpg",
+"w": 835,
+"h": 1280,
+"year": 2025,
+"month": 2,
+"dsrc": "hand",
+"crop": {
+"x": 0.659,
+"y": 0.166,
+"w": 0.34,
+"h": 0.834
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r39.jpg",
+"name": "IMG-20250224-WA0007.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2025,
+"month": 2,
+"dsrc": "hand",
+"crop": {
+"x": 0.333,
+"y": 0.303,
+"w": 0.242,
+"h": 0.316
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r40.jpg",
+"name": "IMG20250209000105.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2025,
+"month": 2,
+"dsrc": "hand",
+"crop": {
+"x": 0.515,
+"y": 0.366,
+"w": 0.264,
+"h": 0.263
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r41.jpg",
+"name": "IMG_20240414_214903_524.jpg",
+"w": 960,
+"h": 1280,
+"year": 2024,
+"month": 4,
+"dsrc": "hand",
+"crop": {
+"x": 0.328,
+"y": 0.307,
+"w": 0.277,
+"h": 0.272
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r42.jpg",
+"name": "image_1.jpg",
+"w": 720,
+"h": 1280,
+"year": 2024,
+"month": 12,
+"dsrc": "hand",
+"crop": {
+"x": 0.288,
+"y": 0.411,
+"w": 0.342,
+"h": 0.266
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r43.jpg",
+"name": "image_2.jpg",
+"w": 718,
+"h": 1600,
+"year": 2024,
+"month": 1,
+"dsrc": "hand",
+"crop": {
+"x": 0.264,
+"y": 0.271,
+"w": 0.565,
+"h": 0.231
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r44.jpg",
+"name": "image_3.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2025,
+"month": 2,
+"dsrc": "hand",
+"crop": {
+"x": 0.288,
+"y": 0.307,
+"w": 0.709,
+"h": 0.435
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r45.jpg",
+"name": "image_4.jpg",
+"w": 574,
+"h": 1280,
+"year": 2022,
+"month": 3,
+"dsrc": "hand",
+"crop": {
+"x": 0.334,
+"y": 0.338,
+"w": 0.549,
+"h": 0.195
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r46.jpg",
+"name": "20250905_024720.jpg",
+"w": 1600,
+"h": 901,
+"year": 2025,
+"month": 9,
+"dsrc": "hand",
+"crop": {
+"x": 0.576,
+"y": 0.224,
+"w": 0.308,
+"h": 0.536
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r47.jpg",
+"name": "20251010_182205.jpg",
+"w": 1600,
+"h": 901,
+"year": 2025,
+"month": 10,
+"dsrc": "hand",
+"crop": {
+"x": 0.385,
+"y": 0.357,
+"w": 0.239,
+"h": 0.361
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r49.jpg",
+"name": "20251218_220303.jpg",
+"w": 1600,
+"h": 1200,
+"year": 2025,
+"month": 12,
+"dsrc": "hand",
+"crop": {
+"x": 0.272,
+"y": 0.195,
+"w": 0.476,
+"h": 0.351
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r50.jpg",
+"name": "20251223_203708.jpg",
+"w": 1600,
+"h": 1200,
+"year": 2025,
+"month": 12,
+"dsrc": "hand",
+"crop": {
+"x": 0.32,
+"y": 0.404,
+"w": 0.401,
+"h": 0.273
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r51.jpg",
+"name": "20251224_150210.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2025,
+"month": 12,
+"dsrc": "hand",
+"crop": {
+"x": 0.167,
+"y": 0.441,
+"w": 0.261,
+"h": 0.214
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r53.jpg",
+"name": "20260906_223454.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2026,
+"month": 9,
+"dsrc": "hand",
+"crop": {
+"x": 0.362,
+"y": 0.302,
+"w": 0.255,
+"h": 0.224
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r54.jpg",
+"name": "20261020_182038.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2026,
+"month": 10,
+"dsrc": "hand",
+"crop": {
+"x": 0.221,
+"y": 0.245,
+"w": 0.719,
+"h": 0.467
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r55.jpg",
+"name": "IMG-20250907-WA0067.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2025,
+"month": 9,
+"dsrc": "hand",
+"crop": {
+"x": 0.299,
+"y": 0.278,
+"w": 0.435,
+"h": 0.202
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r56.jpg",
+"name": "image_5.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2025,
+"month": 6,
+"dsrc": "hand",
+"crop": {
+"x": 0.167,
+"y": 0.337,
+"w": 0.451,
+"h": 0.142
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r57.jpg",
+"name": "image_6.jpg",
+"w": 1600,
+"h": 1200,
+"year": 2025,
+"month": 9,
+"dsrc": "hand",
+"crop": {
+"x": 0.375,
+"y": 0.305,
+"w": 0.223,
+"h": 0.211
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r58.jpg",
+"name": "image_7.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2026,
+"month": 12,
+"dsrc": "hand",
+"crop": {
+"x": 0.15,
+"y": 0.389,
+"w": 0.795,
+"h": 0.322
+},
+"context": "",
+"place": ""
+},
+{
+"file": "photos/r59.jpg",
+"name": "image_8.jpg",
+"w": 1200,
+"h": 1600,
+"year": 2026,
+"month": 11,
+"dsrc": "hand",
+"crop": {
+"x": 0.152,
+"y": 0.194,
+"w": 0.607,
+"h": 0.456
+},
+"context": "",
+"place": ""
+}
+]

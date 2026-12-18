@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guess the moment</title>
+<meta name="claude:search" content="A photo guessing game built from your own photos. The host loads a set of photos, draws a zoomed crop on each and enters the month, year and story behind it; the player sees the zoomed crop, then the full photo, then the reveal, guessing the month and year for points. Dark darkroom look with photo frames. Also called a memory quiz, photo timeline game or guess-the-date game.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Caveat:wght@600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a110d;--pn:#261913;--pn2:#33221a;--ln:#4a3226;--ink:#fff4e0;--mut:#d2b9a0;--red:#ffb627;--blu:#ff6f91;--ok:#ffd36e;--mh:58vh}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ln);background:var(--pn2);cursor:pointer;font-weight:700}
+button:hover{border-color:var(--mut)}button:disabled{opacity:.4;cursor:default}
+button.go{background:var(--red);border-color:var(--red);color:#1a0806}button.alt{background:var(--blu);border-color:var(--blu);color:#0b1030}
+button.ghost{background:none}
+:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+select,input,textarea{font-size:16px;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;width:100%}
+label{display:block;font-size:14px;color:var(--mut);font-weight:600}
+label>*{margin-top:4px;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#1a0806}
+header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:18px}
+header h1{font-size:clamp(28px,5vw,46px);font-weight:800}
+header p{margin:2px 0 0;font-weight:600}
+.tabs{display:flex;gap:6px;background:#1a0806;padding:5px;border-radius:12px}
+.tabs button{border:0;background:none;color:#f4ede5}
+.tabs button.on{background:var(--ink);color:#1a0806}
+</style>
+<header><div class="garland" aria-hidden="true"></div><div class="wrap">
+  <div><p class="kick">Happy birthday, Pavan</p><h1>Guess the moment</h1><p>Four years of college, one photo at a time.</p></div>
+  <nav class="tabs"><button id="tSetup" class="on">Set up photos</button><button id="tPlay">Play</button></nav>
+</div></header>
+
+<style>
+#setup .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-block:18px}
+#setup .bar .sp{flex:1}
+#msg{color:var(--mut);font-size:14px;min-height:22px;margin:0}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;padding-bottom:40px}
+@media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr)}}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filt button{min-height:36px;font-size:14px;padding:0 12px}
+.filt button.on{background:var(--ink);color:var(--bg)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;align-content:start}
+.th{padding:0;border-radius:8px;overflow:hidden;position:relative;aspect-ratio:1;border:2px solid transparent;background:var(--pn)}
+.th.on{border-color:var(--red)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .b{position:absolute;left:4px;bottom:4px;display:flex;gap:3px}
+.th i{font-style:normal;font-size:11px;padding:1px 6px;border-radius:99px;background:#000a;color:var(--mut)}
+.th i.y{background:var(--ok);color:#06210d}
+#drop{border:2px dashed var(--ln);border-radius:14px;padding:44px 20px;text-align:center;background:var(--pn)}
+#drop.over{border-color:var(--red)}
+#drop h2{font-size:28px;margin-bottom:8px}
+#drop p{color:var(--mut);margin:6px auto 16px;max-width:52ch}
+#ed{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px;display:grid;gap:14px;align-content:start}
+#ed .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+#ed .top h3{font-size:20px;overflow-wrap:anywhere}
+#ed .top span{color:var(--mut);font-size:14px}
+#cw{position:relative;touch-action:none;user-select:none;cursor:crosshair;border-radius:8px;overflow:hidden;background:#000;width:min(100%,calc(var(--mh) * var(--ar,1.5)));margin:auto}
+#cw img{display:block;width:100%;pointer-events:none}
+#box{position:absolute;border:2px solid var(--red);box-shadow:0 0 0 9999px #000a;cursor:move}
+#box span{position:absolute;width:22px;height:22px;background:var(--red);border-radius:50%}
+#box [data-h=nw]{left:-11px;top:-11px;cursor:nwse-resize}#box [data-h=ne]{right:-11px;top:-11px;cursor:nesw-resize}
+#box [data-h=sw]{left:-11px;bottom:-11px;cursor:nesw-resize}#box [data-h=se]{right:-11px;bottom:-11px;cursor:nwse-resize}
+.tip{font-size:14px;color:var(--mut);margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#dsrc{font-size:14px;margin:-6px 0 0}
+#dsrc.warn{color:var(--red)}#dsrc.ok{color:var(--ok)}
+.zp{display:flex;gap:12px;align-items:center}
+.zp .fr{--mh:90px;width:min(140px,calc(90px * var(--ar)));margin:0;border-radius:6px}
+.zp p{font-size:14px;color:var(--mut);margin:0}
+</style>
+<main id="setup" class="wrap">
+  <div class="bar">
+    <button class="go" id="addBtn">Add photos</button>
+    <input type="file" id="file" accept="image/*" multiple class="hide">
+    <button id="sampleBtn" class="ghost">Try with 6 sample photos</button>
+    <span class="sp"></span>
+    <button id="expBtn" class="ghost">Save settings</button>
+    <button id="impBtn" class="ghost">Load settings</button>
+  </div>
+  <p id="msg"></p>
+  <div id="drop">
+    <h2>Drop the album here</h2>
+    <p>Choose all the photos at once. Dates are read from the photo data where it survived, or from names like IMG-20230512-WA0007. Photos stay in this browser only.</p>
+    <button class="go" id="addBtn2">Choose photos</button>
+  </div>
+  <div class="lay hide" id="lay">
+    <section>
+      <div class="filt" id="filt">
+        <button data-f="all" class="on">All</button><button data-f="crop">Needs zoom area</button><button data-f="date">Needs date</button><button data-f="story">Needs story</button>
+      </div>
+      <div id="grid"></div>
+    </section>
+    <section id="ed">
+      <div class="top"><h3 id="edName"></h3><span id="edPos"></span></div>
+      <div id="cw"><img id="edImg" alt=""><div id="box" class="hide"><span data-h="nw"></span><span data-h="ne"></span><span data-h="sw"></span><span data-h="se"></span></div></div>
+      <p class="tip">Drag on the photo to mark what Pavan sees first. Drag the box to move it, drag a corner to resize.</p>
+      <div class="zp"><div class="fr" id="zprev"></div><p>Zoomed view as it will appear in the game. With no box drawn, the middle of the photo is used.</p></div>
+      <div class="two">
+        <label>Month<select id="fm"></select></label>
+        <label>Year<select id="fy"></select></label>
+      </div>
+      <p id="dsrc"></p>
+      <label>What was happening (shown at the reveal)<textarea id="fc" rows="3" placeholder="Holi behind the mess, the year the colour never washed out"></textarea></label>
+      <label>Place hint (optional)<input id="fp" placeholder="Hostel 3 terrace"></label>
+      <div class="row"><button id="prev">Previous</button><button id="next" class="alt">Next photo</button><button id="clr" class="ghost">Clear zoom area</button><button id="rm" class="ghost">Remove photo</button></div>
+    </section>
+  </div>
+</main>
+
+<style>
+#play{padding-block:22px 48px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:22px}
+#pStart{display:grid;gap:14px;justify-items:start;max-width:640px}
+#pStart h2{font-size:clamp(28px,4vw,40px)}
+#pStart p{margin:0;color:var(--mut)}
+.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.hud b{font-family:Archivo,sans-serif;font-size:22px}
+.tag{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:700;font-size:14px;background:var(--red);color:#1a0806}
+.tag.full{background:var(--blu);color:#0b1030}.tag.rev{background:var(--ok);color:#06210d}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.fr{position:relative;overflow:hidden;aspect-ratio:var(--ar);width:min(100%,calc(var(--mh) * var(--ar)));margin:0 auto;border-radius:10px;background:#000}
+.fr img{position:absolute;left:0;top:0;width:100%;display:block}
+.photo{background:#f4ede5;padding:12px 12px 40px;border-radius:6px;box-shadow:0 20px 50px #0009}
+.photo.zoom .fr{animation:pulse 2.4s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.02)}}
+.gp{display:grid;gap:12px}
+.gp h3{font-size:18px}
+.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.yg{display:flex;flex-wrap:wrap;gap:6px}
+.mg button,.yg button{padding:0 6px;font-size:15px}
+.mg button.on,.yg button.on{background:var(--ink);color:var(--bg)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.ans h3{font-size:clamp(26px,4vw,38px);color:var(--ok)}
+.ans .story{font-size:18px;margin:6px 0}
+.ans .meta{color:var(--mut);margin:0}
+.pts{font-family:Archivo,sans-serif;font-size:40px;font-weight:800}
+.ctx.on{background:var(--ok);border-color:var(--ok);color:#06210d}
+#pEnd h2{font-size:clamp(30px,5vw,48px)}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(48px,9vw,96px);color:var(--red);line-height:1}
+.tl h3{font-size:24px;margin:28px 0 10px;color:var(--blu)}
+.tlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.tlc{background:var(--pn);border-radius:10px;overflow:hidden;border:1px solid var(--ln)}
+.tlc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.tlc div{padding:8px 10px;font-size:14px}
+.tlc b{display:block}.tlc span{color:var(--mut)}
+</style>
+<main id="play" class="wrap hide">
+  <div id="pStart" class="card"><div class="fan" id="fan" aria-hidden="true"></div>
+    <h2>Ready when you are, Pavan</h2>
+    <p id="pInfo"></p>
+    <p>Each photo starts zoomed in. Pavan guesses out loud, then you reveal the full photo with its date and story. Arrow keys or space move it along.</p>
+    <button class="go" id="startBtn">Shuffle and start</button><p class="tip">Turn your volume up: soft background music plays during the game.</p>
+  </div>
+  <div id="pGame" class="hide">
+    <div class="prog"><i id="pBar"></i></div><div class="hud"><span><span class="tag" id="sTag">Zoomed in</span> <span id="sPos"></span></span><button class="ghost" id="muBtn" aria-pressed="true">Music on</button></div>
+    <div class="stage">
+      <div class="photo" id="pPhoto"><span class="tape"></span><div class="fr" id="pFr"></div><p class="cap" id="pCap"></p></div>
+      <div class="card gp" id="pSide"></div>
+    </div>
+  </div>
+  <div id="pEnd" class="hide">
+    <div class="card"><h2>That's four years, Pavan</h2><p class="big" id="eScore"></p><p id="eLine"></p><div class="acts"><button class="go" id="againBtn">Play again</button></div></div>
+    <div class="tl" id="eTl"></div>
+  </div>
+</main>
+
+<style>
+#modal{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:16px;z-index:9}
+#modal .card{width:min(680px,100%);display:grid;gap:12px}
+#modal textarea{font:13px/1.4 ui-monospace,monospace;min-height:220px}
+#modal p{margin:0;color:var(--mut);font-size:14px}
+</style>
+<div id="modal" class="hide"><div class="card">
+  <h3 id="mT"></h3><p id="mP"></p>
+  <textarea id="mTx" spellcheck="false"></textarea>
+  <div class="acts"><button class="go" id="mGo"></button><button class="ghost" id="mX">Close</button></div>
+</div></div>
+
+<style>
+header{background:var(--red);color:#2a1206;position:relative;overflow:hidden}
+.garland{height:22px;background:radial-gradient(circle at 11px 6px,#ff7a00 8px,transparent 9px) 0 0/22px 22px repeat-x,radial-gradient(circle at 11px 6px,#ffd000 8px,transparent 9px) 11px 4px/22px 22px repeat-x;filter:drop-shadow(0 2px 0 #0002)}
+header .wrap{padding-block:10px 22px}
+header h1{font-size:clamp(34px,6vw,60px);line-height:1}
+.kick{font:600 26px Caveat,cursive;margin:0 0 -2px}
+.tabs{background:#2a1206}.tabs button.on{background:#fff4e0;color:#2a1206}
+button{border-radius:999px}
+button.go{background:var(--red);border-color:var(--red);color:#2a1206}
+button.alt{background:var(--blu);border-color:var(--blu);color:#2a0712}
+.card{border-radius:22px;background:var(--pn)}
+#pStart{max-width:none;grid-template-columns:minmax(0,1fr);text-align:left;position:relative;overflow:hidden;padding:28px}
+#pStart h2{font-size:clamp(32px,5vw,52px);color:var(--red)}
+.fan{display:flex;justify-content:center;height:220px;margin:4px 0 10px;width:100%}
+.fan img{width:160px;height:190px;object-fit:cover;border:8px solid #fff4e0;border-bottom-width:28px;border-radius:4px;box-shadow:0 14px 30px #0008;margin:0 -24px}
+.fan img:nth-child(1){transform:rotate(-9deg) translateY(14px)}.fan img:nth-child(2){transform:rotate(2deg);z-index:1}.fan img:nth-child(3){transform:rotate(10deg) translateY(16px)}
+.prog{height:8px;background:var(--pn2);border-radius:9px;margin-bottom:14px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--blu));transition:width .4s}
+.hud>span{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#muBtn{min-height:36px;font-size:14px}
+.tag{background:var(--blu);color:#2a0712}.tag.rev{background:var(--red);color:#2a1206}
+.photo{background:#fff4e0;padding:14px 14px 6px;border-radius:4px;transform:rotate(-1.2deg);position:relative;box-shadow:0 24px 60px #000a}
+.photo.zoom{transform:rotate(1deg)}
+.tape{position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:#ffd36ecc;transform:rotate(-3deg);z-index:2}
+.cap{font:600 26px Caveat,cursive;color:#3a2418;text-align:center;margin:6px 0 2px;min-height:34px}
+.ans h3{font-size:clamp(34px,5vw,56px);color:var(--red)}
+.ans .story{font:600 28px/1.2 Caveat,cursive;color:var(--ink)}
+.gp h3{font-size:26px;line-height:1.15}
+.big{font-family:Shrikhand,serif;color:var(--red)}
+.tl h3{color:var(--blu);font-size:30px}
+.tlc{background:#fff4e0;color:#3a2418;border:0;border-radius:4px;padding:8px 8px 0;box-shadow:0 10px 24px #0007}
+.tlc:nth-child(odd){transform:rotate(-1.5deg)}.tlc:nth-child(even){transform:rotate(1.5deg)}
+.tlc div{font:600 20px/1.1 Caveat,cursive}.tlc span{color:#6b4a36}
+.th{border-radius:10px}.th.on{border-color:var(--red)}
+#box{border-color:var(--red)}#box span{background:var(--red)}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:20;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
+</style>
+<script>
+{
+const $=s=>document.querySelector(s);
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+let items=[],sel=null,filter='all',db=null,mode='setup',G=null;
+const urls=new Map();
+const url=it=>{if(it.src)return it.src;if(!urls.has(it.id))urls.set(it.id,URL.createObjectURL(it.blob));return urls.get(it.id)};
+const cur=()=>items.find(i=>i.id===sel);
+const msg=t=>{$('#msg').textContent=t};
+
+/* storage, this browser only */
+function openDB(){return new Promise(r=>{try{const q=indexedDB.open('guess-moment',1);q.onupgradeneeded=()=>q.result.createObjectStore('p',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})}
+function put(it){try{db&&db.transaction('p','readwrite').objectStore('p').put(it)}catch(e){}}
+function drop(id){try{db&&db.transaction('p','readwrite').objectStore('p').delete(id)}catch(e){}}
+function loadAll(){return new Promise(r=>{if(!db)return r([]);try{const q=db.transaction('p').objectStore('p').getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])}catch(e){r([])}})}
+
+/* dates from photo data or file name */
+function exifDate(buf){
+  const v=new DataView(buf);if(v.getUint16(0)!==0xFFD8)return null;
+  let o=2;
+  while(o<v.byteLength-10){
+    const m=v.getUint16(o),len=v.getUint16(o+2);
+    if(m===0xFFE1&&v.getUint32(o+4)===0x45786966)return tiffDate(v,o+10);
+    if((m&0xFF00)!==0xFF00)break;o+=2+len;
+  }
+  return null;
+}
+function tiffDate(v,t){
+  const le=v.getUint16(t)===0x4949,u16=p=>v.getUint16(p,le),u32=p=>v.getUint32(p,le);
+  const ifd=off=>{const n=u16(t+off),g={};for(let i=0;i<n;i++){const e=t+off+2+i*12;g[u16(e)]={c:u32(e+4),p:e+8}}return g};
+  const str=g=>{const p=g.c>4?t+u32(g.p):g.p;let s='';for(let i=0;i<g.c-1;i++)s+=String.fromCharCode(v.getUint8(p+i));return s};
+  const i0=ifd(u32(t+4));let s=null;
+  if(i0[0x8769]){const ex=ifd(u32(i0[0x8769].p));if(ex[0x9003])s=str(ex[0x9003]);else if(ex[0x9004])s=str(ex[0x9004])}
+  if(!s&&i0[0x0132])s=str(i0[0x0132]);
+  const m=s&&s.match(/^(\d{4}):(\d{2})/);
+  return m&&+m[1]>1990?{y:+m[1],m:+m[2]}:null;
+}
+function nameDate(n){const m=n.match(/(20[1-3]\d)[-_.]?(0[1-9]|1[0-2])[-_.]?([0-3]\d)/);return m?{y:+m[1],m:+m[2]}:null}
+
+function shrink(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(u);c.toBlob(b=>b?res({blob:b,w:c.width,h:c.height}):rej(),'image/jpeg',.86)};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+const newId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+
+async function addFiles(files){
+  const list=[...files].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+  const fails=[];let k=0,dated=0;
+  for(const f of list){
+    msg(`Loading ${++k} of ${list.length}…`);
+    try{
+      let d=null,src='';
+      try{d=exifDate(await f.slice(0,262144).arrayBuffer());if(d)src='exif'}catch(e){}
+      if(!d){d=nameDate(f.name);if(d)src='name'}
+      if(d)dated++;
+      const {blob,w,h}=await shrink(f);
+      const it={id:newId(),name:f.name,blob,w,h,crop:null,month:d?d.m:null,year:d?d.y:null,dsrc:src,context:'',place:'',sample:false,added:Date.now()+k};
+      items.push(it);put(it);if(!sel)sel=it.id;
+    }catch(e){fails.push(f.name)}
+  }
+  msg(`Added ${list.length-fails.length} photos, ${dated} with a date found.`+(fails.length?` Couldn't open ${fails.length} (${fails.slice(0,3).join(', ')}${fails.length>3?'…':''}). HEIC photos open only in Safari; export them as JPEG and add again.`:''));
+  render();
+}
+
+async function addSamples(){
+  const S=[['Freshers night',9,2021,'#ff4b3e','#2a0f3d'],['Anatomy hall',1,2022,'#7d97ff','#10162e'],['Holi',3,2023,'#ffcf3e','#e0115f'],['Trip to the hills',6,2023,'#7fd894','#0f2a2f'],['Ward posting',11,2024,'#c9d6ff','#20303f'],['Fest night',2,2025,'#ff8a3e','#1b1033']];
+  for(const [t,m,y,a,b] of S){
+    const c=document.createElement('canvas');c.width=1200;c.height=800;const g=c.getContext('2d');
+    const gr=g.createLinearGradient(0,0,1200,800);gr.addColorStop(0,b);gr.addColorStop(1,a);g.fillStyle=gr;g.fillRect(0,0,1200,800);
+    for(let i=0;i<14;i++){g.fillStyle=`rgba(255,255,255,${.05+Math.random()*.12})`;g.beginPath();g.arc(Math.random()*1200,Math.random()*800,30+Math.random()*120,0,7);g.fill()}
+    g.fillStyle='#fff';g.font='700 72px Archivo,sans-serif';g.fillText(t,70,700);g.font='600 30px Manrope,sans-serif';g.fillText('Sample photo',74,620);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+    const it={id:newId(),name:'Sample: '+t,blob,w:1200,h:800,crop:{x:.05,y:.72,w:.3,h:.22},month:m,year:y,dsrc:'sample',context:t+' (sample)',place:'',sample:true,added:Date.now()+items.length};
+    items.push(it);put(it);if(!sel)sel=it.id;
+  }
+  msg('Six sample photos added. Remove them before the real game.');render();
+}
+
+/* setup screen */
+const need={crop:i=>!i.crop,date:i=>!(i.month&&i.year),story:i=>!i.context.trim()};
+function render(){
+  items.sort((a,b)=>a.added-b.added);
+  const any=items.length>0;
+  $('#drop').classList.toggle('hide',any);$('#lay').classList.toggle('hide',!any);
+  if(!any)return;
+  if(!cur())sel=items[0].id;
+  const list=filter==='all'?items:items.filter(need[filter]);
+  $('#grid').innerHTML=list.map(i=>`<button class="th${i.id===sel?' on':''}" data-id="${i.id}" aria-label="${esc(i.name)}"><img src="${url(i)}" alt=""><span class="b"><i class="${i.crop?'y':''}">Zoom</i><i class="${i.month&&i.year?'y':''}">Date</i><i class="${i.context.trim()?'y':''}">Story</i></span></button>`).join('')||'<p class="tip">Nothing left in this list.</p>';
+  for(const b of document.querySelectorAll('#filt button')){const f=b.dataset.f;const n=f==='all'?items.length:items.filter(need[f]).length;b.textContent=({all:'All',crop:'Needs zoom area',date:'Needs date',story:'Needs story'})[f]+' · '+n;b.classList.toggle('on',f===filter)}
+  editor();
+}
+function editor(){
+  const it=cur();if(!it)return;
+  const k=items.indexOf(it);
+  $('#edName').textContent=it.name;$('#edPos').textContent=`Photo ${k+1} of ${items.length}`;
+  $('#cw').style.setProperty('--ar',it.w/it.h);$('#edImg').src=url(it);
+  $('#fm').value=it.month||'';$('#fy').value=it.year||'';$('#fc').value=it.context;$('#fp').value=it.place;
+  const d=$('#dsrc');
+  if(!(it.month&&it.year)){d.textContent='No date found. Set the month and year.';d.className='warn'}
+  else d.textContent=({exif:'Date read from the photo data.',name:'Date taken from the file name (that is when it was saved or received). Check it.',sample:'Sample date.',hand:'Date set by you.'})[it.dsrc]||'',d.className=it.dsrc==='name'?'warn':'ok';
+  drawBox();
+}
+function drawBox(){
+  const it=cur(),b=$('#box');if(!it)return;
+  if(it.crop){const c=it.crop;b.classList.remove('hide');Object.assign(b.style,{left:c.x*100+'%',top:c.y*100+'%',width:c.w*100+'%',height:c.h*100+'%'})}else b.classList.add('hide');
+  zoomInto($('#zprev'),it);
+}
+function zoomInto(el,it){
+  const c=it.crop||{x:.35,y:.35,w:.3,h:.3};
+  el.style.setProperty('--ar',(c.w*it.w)/(c.h*it.h));
+  el.innerHTML=`<img src="${url(it)}" alt="" style="width:${100/c.w}%;left:${-c.x/c.w*100}%;top:${-c.y/c.h*100}%">`;
+}
+function fullInto(el,it){el.style.setProperty('--ar',it.w/it.h);el.innerHTML=`<img src="${url(it)}" alt="">`}
+function save(it){put(it)}
+function step(d){const k=items.indexOf(cur())+d;if(k>=0&&k<items.length){sel=items[k].id;render()}}
+
+const yNow=new Date().getFullYear();
+$('#fm').innerHTML='<option value="">Month</option>'+MON.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+let ys='<option value="">Year</option>';for(let y=yNow;y>=2015;y--)ys+=`<option value="${y}">${y}</option>`;$('#fy').innerHTML=ys;
+const fld=(id,fn)=>$(id).addEventListener('input',e=>{const it=cur();if(!it)return;fn(it,e.target.value);save(it);clearTimeout(fld.t);fld.t=setTimeout(render,500)});
+fld('#fm',(it,v)=>{it.month=+v||null;it.dsrc='hand'});fld('#fy',(it,v)=>{it.year=+v||null;it.dsrc='hand'});
+fld('#fc',(it,v)=>{it.context=v});fld('#fp',(it,v)=>{it.place=v});
+
+/* crop box drawing */
+const cw=$('#cw');let drag=null;
+const pos=e=>{const r=cw.getBoundingClientRect();return[clamp((e.clientX-r.left)/r.width),clamp((e.clientY-r.top)/r.height)]};
+cw.addEventListener('pointerdown',e=>{
+  const it=cur();if(!it)return;const [px,py]=pos(e),h=e.target.dataset.h;
+  if(h)drag={m:h,s:{...it.crop}};
+  else if(e.target.id==='box')drag={m:'move',s:{...it.crop},px,py};
+  else{drag={m:'new',ox:px,oy:py,prev:it.crop};it.crop={x:px,y:py,w:0,h:0}}
+  cw.setPointerCapture(e.pointerId);e.preventDefault();
+});
+cw.addEventListener('pointermove',e=>{
+  if(!drag)return;const it=cur(),c=it.crop,s=drag.s,[px,py]=pos(e);
+  if(drag.m==='new')Object.assign(c,{x:Math.min(px,drag.ox),y:Math.min(py,drag.oy),w:Math.abs(px-drag.ox),h:Math.abs(py-drag.oy)});
+  else if(drag.m==='move')Object.assign(c,{x:clamp(s.x+px-drag.px,0,1-s.w),y:clamp(s.y+py-drag.py,0,1-s.h)});
+  else{let x1=s.x,y1=s.y,x2=s.x+s.w,y2=s.y+s.h;const m=drag.m;
+    if(m.includes('w'))x1=px;if(m.includes('e'))x2=px;if(m.includes('n'))y1=py;if(m.includes('s'))y2=py;
+    Object.assign(c,{x:Math.min(x1,x2),y:Math.min(y1,y2),w:Math.abs(x2-x1),h:Math.abs(y2-y1)})}
+  drawBox();
+});
+const endDrag=()=>{if(!drag)return;const it=cur();if(it.crop&&(it.crop.w<.03||it.crop.h<.03))it.crop=drag.prev??null;drag=null;save(it);render()};
+cw.addEventListener('pointerup',endDrag);cw.addEventListener('pointercancel',endDrag);
+
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.th');if(b){sel=b.dataset.id;render();if(innerWidth<860)$('#ed').scrollIntoView({behavior:'smooth'})}});
+$('#filt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filter=b.dataset.f;render()}});
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#clr').onclick=()=>{const it=cur();if(it){it.crop=null;save(it);render()}};
+$('#rm').onclick=()=>{const it=cur();if(!it)return;const k=items.indexOf(it);items.splice(k,1);if(it.src){it.hidden=true;put(it)}else drop(it.id);sel=items[Math.min(k,items.length-1)]?.id??null;msg(`Removed ${it.name}.`);render()};
+const pick=()=>$('#file').click();
+$('#addBtn').onclick=pick;$('#addBtn2').onclick=pick;
+$('#file').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('#sampleBtn').onclick=addSamples;
+const dz=$('#drop');
+for(const t of['dragover','dragenter'])document.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')});
+document.addEventListener('dragleave',()=>dz.classList.remove('over'));
+document.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');if(e.dataTransfer?.files?.length)addFiles(e.dataTransfer.files)});
+
+/* settings save and load (text, so it can be copied) */
+const modal=$('#modal');let mAct=null;
+function openModal(t,p,tx,go,act){$('#mT').textContent=t;$('#mP').textContent=p;$('#mTx').value=tx;$('#mGo').textContent=go;mAct=act;modal.classList.remove('hide');$('#mTx').focus()}
+$('#mX').onclick=()=>modal.classList.add('hide');
+$('#mGo').onclick=()=>mAct&&mAct();
+const r3=n=>Math.round(n*1000)/1000;
+$('#expBtn').onclick=()=>{
+  const data={game:'guess-the-moment',v:1,photos:items.filter(i=>!i.sample).map(i=>({name:i.name,crop:i.crop&&{x:r3(i.crop.x),y:r3(i.crop.y),w:r3(i.crop.w),h:r3(i.crop.h)},month:i.month,year:i.year,context:i.context,place:i.place}))};
+  openModal('Save settings','This holds every zoom area, date and story (not the photos). Copy it and keep it, or paste it to Claude to build the final game.',JSON.stringify(data,null,1),'Copy',async()=>{try{await navigator.clipboard.writeText($('#mTx').value);$('#mGo').textContent='Copied'}catch(e){$('#mTx').select();$('#mGo').textContent='Select all and copy'}});
+};
+$('#impBtn').onclick=()=>openModal('Load settings','Paste saved settings. They are matched to the photos here by file name.','','Apply',()=>{
+  try{const d=JSON.parse($('#mTx').value);let n=0;
+    for(const p of d.photos||[]){const it=items.find(i=>i.name===p.name);if(!it)continue;Object.assign(it,{crop:p.crop||null,month:p.month||null,year:p.year||null,context:p.context||'',place:p.place||'',dsrc:'hand'});put(it);n++}
+    modal.classList.add('hide');msg(`Applied settings to ${n} photos.`);render()}catch(e){$('#mP').textContent='That text could not be read. Paste the whole saved block.'}
+});
+
+
+/* background music, made in the browser (no audio files) */
+const M={ctx:null,on:true,timer:null,step:0,next:0,out:null};
+const hz=n=>440*2**((n-69)/12);
+const PROG=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]];// Cmaj7 Am7 Fmaj7 G
+function tone(f,t,d,type,v,cut){const c=M.ctx,o=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter();o.type=type;o.frequency.value=f;fl.type='lowpass';fl.frequency.value=cut;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.04,d/4));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(M.out);o.start(t);o.stop(t+d+.05)}
+function schedule(){const c=M.ctx,b=60/80/2;while(M.next<c.currentTime+.3){const s=M.step,ch=PROG[Math.floor(s/16)%4],t=M.next;
+  if(s%16===0)ch.forEach(n=>{tone(hz(n-12),t,b*16,'sawtooth',.035,900);tone(hz(n-12)*1.005,t,b*16,'triangle',.03,1400)});
+  if(s%16===0)tone(hz(ch[0]-24),t,b*8,'sine',.12,400);if(s%16===8)tone(hz(ch[0]-24),t,b*8,'sine',.09,400);
+  const pat=[0,2,1,3,2,1,3,2],n=ch[pat[s%8]]+12;if(s%2===0||Math.random()<.35)tone(hz(n),t,b*3,'triangle',.06,3000);
+  M.step++;M.next+=b}}
+function musicStart(){try{if(!M.ctx){M.ctx=new (window.AudioContext||window.webkitAudioContext)();M.out=M.ctx.createGain();M.out.gain.value=.9;M.out.connect(M.ctx.destination)}M.ctx.resume();if(M.timer)return;M.next=M.ctx.currentTime+.1;M.timer=setInterval(schedule,80)}catch(e){}}
+function musicStop(){clearInterval(M.timer);M.timer=null}
+function chime(){if(!M.on||!M.ctx)return;const t=M.ctx.currentTime;[84,88,91,96].forEach((n,k)=>tone(hz(n),t+k*.07,1.2,'sine',.07,6000))}
+$('#muBtn').onclick=()=>{M.on=!M.on;$('#muBtn').textContent=M.on?'Music on':'Music off';$('#muBtn').setAttribute('aria-pressed',M.on);M.on?musicStart():musicStop()};
+
+/* play */
+function setMode(m){mode=m;$('#setup').classList.toggle('hide',m!=='setup');$('#play').classList.toggle('hide',m!=='play');$('#tSetup').classList.toggle('on',m==='setup');$('#tPlay').classList.toggle('on',m==='play');if(m==='play')playView()}
+$('#tSetup').onclick=()=>setMode('setup');$('#tPlay').onclick=()=>setMode('play');
+const byId=id=>items.find(i=>i.id===id);
+function playView(){
+  if(G&&G.order.every(byId)){G.done?showEnd():showRound();return}
+  G=null;
+  $('#pStart').classList.remove('hide');$('#pGame').classList.add('hide');$('#pEnd').classList.add('hide');
+  const n=items.length,nc=items.filter(need.crop).length;
+  $('#pInfo').textContent=n?`${n} photos, shown in random order.`+(nc?` ${nc} have no zoom area and will zoom on the middle.`:''):'No photos yet. Add them in Set up photos first.';
+  $('#startBtn').disabled=!n;
+  const pick=[...items].sort(()=>Math.random()-.5).slice(0,3);$('#fan').innerHTML=pick.map(i=>`<img src="${url(i)}" alt="">`).join('');
+}
+$('#startBtn').onclick=()=>{if(M.on)musicStart();
+  const o=items.map(i=>i.id);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+  G={order:o,i:0,stage:'zoom',done:false};
+  $('#pStart').classList.add('hide');showRound();
+};
+function showRound(){
+  $('#pGame').classList.remove('hide');$('#pEnd').classList.add('hide');
+  const it=byId(G.order[G.i]),st=G.stage,tag=$('#sTag'),last=G.i+1>=G.order.length;
+  tag.textContent=st==='zoom'?'Zoomed in':'The answer';tag.className='tag'+(st==='zoom'?'':' rev');
+  $('#sPos').textContent=`Photo ${G.i+1} of ${G.order.length}`;$('#pBar').style.width=((G.i+(st==='zoom'?0:1))/G.order.length*100)+'%';$('#pCap').textContent=st==='zoom'?'hmm… when was this?':(it.month&&it.year?`${MON[it.month-1]} ${it.year}`:'');
+  $('#pPhoto').className='photo'+(st==='zoom'?' zoom':'');
+  st==='zoom'?zoomInto($('#pFr'),it):fullInto($('#pFr'),it);
+  const when=it.month&&it.year?`${MON[it.month-1]} ${it.year}`:'Date not set';
+  $('#pSide').innerHTML=st==='zoom'
+    ?`<h3>When was this, and what was happening?</h3><p class="tip">Talk it out, then reveal.</p><div class="acts"><button class="go" data-a="rev">Reveal</button>${G.i?'<button class="ghost" data-a="back">Previous photo</button>':''}</div>`
+    :`<div class="ans"><h3>${esc(when)}</h3>${it.context.trim()?`<p class="story">${esc(it.context)}</p>`:''}${it.place.trim()?`<p class="meta">${esc(it.place)}</p>`:''}</div><div class="acts"><button class="go" data-a="next">${last?'Finish':'Next photo'}</button><button class="ghost" data-a="zoom">Back to zoom</button></div>`;
+}
+$('#pSide').addEventListener('click',e=>{const b=e.target.closest('button');if(b)act(b.dataset.a)});
+function act(a){
+  if(a==='rev'){G.stage='full';confetti();chime()}
+  else if(a==='zoom')G.stage='zoom';
+  else if(a==='back'){G.i--;G.stage='full'}
+  else if(a==='next'){G.i++;G.stage='zoom';if(G.i>=G.order.length){G.done=true;return showEnd()}}
+  else return;
+  showRound();
+}
+document.addEventListener('keydown',e=>{
+  if(mode!=='play'||!G||G.done||!modal.classList.contains('hide')||/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();act(G.stage==='zoom'?'rev':'next')}
+  else if(e.key==='ArrowLeft'){e.preventDefault();G.stage==='full'?act('zoom'):G.i&&act('back')}
+});
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['#ffb627','#ff6f91','#ff7a00','#fff4e0','#ffd000'];for(let k=0;k<28;k++){const d=document.createElement('i');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[k%5];d.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2300)}}
+function showEnd(){confetti();chime();
+  $('#pGame').classList.add('hide');$('#pEnd').classList.remove('hide');
+  $('#eScore').textContent=G.order.length+' moments';$('#eLine').textContent='Here they are in order.';
+  const all=G.order.map(byId).filter(Boolean),dated=all.filter(i=>i.year).sort((a,b)=>(a.year*12+(a.month||0))-(b.year*12+(b.month||0)));
+  const groups={};for(const it of dated)(groups[it.year]??=[]).push(it);
+  $('#eTl').innerHTML=Object.keys(groups).map(y=>`<h3>${y}</h3><div class="tlg">${groups[y].map(it=>`<div class="tlc"><img src="${url(it)}" alt=""><div><b>${MON[(it.month||1)-1]}</b><span>${esc(it.context)}</span></div></div>`).join('')}</div>`).join('');
+}
+$('#againBtn').onclick=()=>{G=null;playView()};
+
+/* keep the game in place if the page reloads */
+window.claude?.hot?.snapshot?.(()=>({mode,sel,filter,G}));
+async function start(d){
+  db=await openDB();const saved=await loadAll();
+  items=saved.filter(i=>!i.src);
+  msg('Loading the album…');
+  try{
+    const r=await fetch('manifest.json',{cache:'no-store'}),man=await r.json(),host=location.hash==='#setup';
+    man.forEach((m,k)=>{
+      const id='b:'+m.file,old=saved.find(i=>i.id===id);
+      if(old&&host){if(!old.hidden){Object.assign(old,{src:m.file,w:m.w,h:m.h,added:k});if(!old.crop&&m.crop)old.crop=m.crop;if(!(old.month&&old.year)&&m.year){old.month=m.month;old.year=m.year}if(!old.context&&m.context)old.context=m.context;items.push(old)}return}
+      const it={id,src:m.file,name:m.name,w:m.w,h:m.h,crop:m.crop||null,month:m.month,year:m.year,dsrc:m.dsrc,context:m.context||'',place:m.place||'',sample:false,added:k};
+      items.push(it);if(host)put(it);
+    });
+    msg(`${items.length} photos loaded. Your zoom areas, dates and stories save in this browser as you go.`);
+  }catch(e){msg('')}
+  if(d&&d.sel)sel=d.sel;if(d&&d.filter)filter=d.filter;if(d&&d.G)G=d.G;
+  const host=location.hash==='#setup';$('.tabs').classList.toggle('hide',!host);
+  render();setMode(host&&d&&d.mode!=='play'?'setup':'play');
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
